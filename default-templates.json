@@ -1,0 +1,10 @@
+[
+  {
+    "name": "Confirmação de Cadastro",
+    "body": "Olá {{nome}}, seu cadastro foi confirmado!"
+  },
+  {
+    "name": "Recuperação de Senha",
+    "body": "Olá {{nome}}, use o código {{codigo}} para redefinir sua senha."
+  }
+]

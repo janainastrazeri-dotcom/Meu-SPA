@@ -1,0 +1,29 @@
+
+ .header {
+  background: var(--color-primary);
+  color: white;
+  padding: var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+
+.header nav a {
+  color: white;
+  margin-left: var(--space-2);
+  font-weight: 600;
+}
+
+main {
+  flex: 1;
+  padding: var(--space-4);
+}
+
+footer {
+  text-align: center;
+  padding: var(--space-2);
+  background: var(--color-dark);
+  color: var(--color-light);
+}

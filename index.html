@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEU SPA </title>
+
+
+  <style>
+    :root {
+      --color-primary: #4f46e5;
+      --color-secondary: #6366f1;
+      --color-accent: #a5b4fc;
+      --color-light: #f9fafb;
+      --color-dark: #1e293b;
+      --color-gray: #94a3b8;
+      --color-error: #ef4444;
+      --color-success: #10b981;
+      --font-main: 'Inter', sans-serif;
+      --font-heading: 'Poppins', sans-serif;
+      --space-1: 8px;
+      --space-2: 16px;
+      --space-3: 24px;
+      --space-4: 32px;
+      --space-5: 48px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--color-light);
+      color: var(--color-dark);
+    }
+
+    header {
+      background: var(--color-primary);
+      color: white;
+      padding: var(--space-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-family: var(--font-heading);
+      font-size: 1.5rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      padding: var(--space-4);
+      display: flex;
+      justify-content: center;
+      animation: fade 0.4s ease-in;
+    }
+
+    .card {
+      background: rgb(100, 95, 95);
+      padding: var(--space-4);
+      border-radius: 20px;
+      box-shadow: 0 20px 20px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      animation: fade 0.4s ease-in;
+    }
+
+    footer {
+      text-align: center;
+      padding: var(--space-3);
+      font-size: 0.9rem;
+      background: var(--color-light);
+      color: var(--color-gray);
+    }
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+
+    input, textarea {
+      padding: var(--space-2);
+      border: 1px solid var(--color-gray);
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: var(--space-2);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: var(--color-secondary);
+    }
+
+    .error {
+      color: var(--color-error);
+      font-size: 0.9rem;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>MEU PROJETO</h1>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="indexpg2.html">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="app"></main>
+
+  <footer>
+   <header> 
+ <div class="card">
+          <h2>Bem-vindo ao MEU PROJETO</h2>
+          <p>Este projeto é uma SPA desenvolvida com HTML,CSS e JavaScript.
+          O objetivo é demonstrar manipulação do DOM, uso de templates dinâmicos e validação de formulários, tudo em uma única página sem recarregamento.</p>
+        </div>`
+        <div class="card">
+          <h2>Sobre</h2>
+          <p>Ele funciona como um site de múltiplas páginas (Home, Sobre e Contato), mas sem recarregar a página 
+          O código foi dividido em módulos, seguindo boas práticas de organização: há scripts específicos para rotas, templates, validação, e funções utilitárias.</p>
+<h3>Também foi implementado um sistema de validação de formulário, que verifica se os campos foram preenchidos corretamente e mostra mensagens de erro diretamente na tela, sem recarregar a página.</h3>
+        </div>
+        <div class="card">
+          <h2>Contato</h2>
+          <form id="formContato">
+            <label>Nome</label>
+            <input type="text" id="nome" placeholder="Digite seu nome" required />
+            <span id="erroNome" class="error"></span>
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Digite seu email" required />
+            <span id="erroEmail" class="error"></span>
+
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      `
+    };
+<body>
+  <script>
+  const app = document.getElementById('app');
+
+    function navegar(hash) {
+      const pagina = hash.replace('#', '') || 'home';
+      app.innerHTML = templates[pagina] || '<p>Página não encontrada.</p>';
+      if (pagina === 'contato') validarFormulario();
+    }
+
+    window.addEventListener('hashchange', () => navegar(location.hash));
+    window.addEventListener('load', () => navegar(location.hash));
+  
+    function validarFormulario() {
+      const form = document.getElementById('formContato');
+      const nome = document.getElementById('nome');
+      const email = document.getElementById('email');
+      const erroNome = document.getElementById('erroNome');
+      const erroEmail = document.getElementById('erroEmail');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valido = true;
+        erroNome.textContent = '';
+        erroEmail.textContent = '';
+
+        if (nome.value.trim().length < 3) {
+          erroNome.textContent = 'O nome deve ter pelo menos 3 caracteres.';
+          valido = false;
+        }
+
+        const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!emailRegex.test(email.value)) {
+          erroEmail.textContent = 'Digite um email válido.';
+          valido = false;
+        }
+
+        if (valido) {
+          alert('Formulário enviado com sucesso!');
+          form.reset();
+        }
+      });
+    }
+  </script>
+</body>
+
+    <header>
+    <script>
+    function validarFormulario() {
+      const form = document.getElementById('formContato');
+      const nome = document.getElementById('nome');
+      const email = document.getElementById('email');
+      const erroNome = document.getElementById('erroNome');
+      const erroEmail = document.getElementById('erroEmail');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        let valido = true;
+        erroNome.textContent = '';
+        erroEmail.textContent = '';
+
+        if (nome.value.trim().length < 3) {
+          erroNome.textContent = 'O nome deve ter pelo menos 3 caracteres.';
+          valido = false;
+        }
+
+        const emailRegex = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+        if (!emailRegex.test(email.value)) {
+          erroEmail.textContent = 'Digite um email válido.';
+          valido = false;
+        }
+
+        if (valido) {
+          alert('Formulário enviado com sucesso!');
+          form.reset();
+        }
+    
+    <p>© 2025 — MEU PROJETO | SPA com JavaScript e DOM</p>
+    </header>
+  </footer>       
+  </script>
+</body>
+</html>
